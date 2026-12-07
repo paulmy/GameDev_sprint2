@@ -17,16 +17,20 @@ import ru.samsung.gamestudio.components.TextButton;
 
 public class ScreenRestart implements Screen {
 
+    public int gamePoints = 0;
+    private final int pointCounterMarginTop = 60;
+    private final int pointCounterMarginRight = 400;
     MyGdxGame myGdxGame;
 
-
+    PointCounter pointCounter;
     private MovingBackground background;
 
     public TextButton textButton;
 
     public ScreenRestart(MyGdxGame myGdxGame) {
         this.myGdxGame = myGdxGame;
-        textButton = new TextButton(100, 400, "RESTART");
+        pointCounter = new PointCounter(SCR_WIDTH - pointCounterMarginRight, SCR_HEIGHT - pointCounterMarginTop);
+        textButton = new TextButton(100, 300, "RESTART");
         background = new MovingBackground("background/restart_bg.png");
 
     }
@@ -41,7 +45,6 @@ public class ScreenRestart implements Screen {
     public void render(float delta) {
 
 
-
         if (Gdx.input.justTouched()) {
 
             Vector3 touch = myGdxGame.camera.unproject(
@@ -54,7 +57,6 @@ public class ScreenRestart implements Screen {
         }
 
 
-
         ScreenUtils.clear(1, 0, 0, 1);
 
         myGdxGame.camera.update();
@@ -63,15 +65,18 @@ public class ScreenRestart implements Screen {
         myGdxGame.batch.begin();
         background.draw(myGdxGame.batch);
         textButton.draw(myGdxGame.batch);
-
+        pointCounter.draw(myGdxGame.batch, gamePoints);
         myGdxGame.batch.end();
     }
+
     @Override
     public void dispose() {
         background.dispose();
         textButton.dispose();
+        pointCounter.dispose();
 
     }
+
     @Override
     public void resize(int width, int height) {
     }
